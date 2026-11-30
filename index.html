@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Senin İçin 🌷</title>
+    <meta name="description" content="Senin için yavaşça büyüyen küçük bir lale bahçesi.">
+    <meta name="theme-color" content="#14102e">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lale Bahçesi">
+
+    <!-- Yazı tipleri (internet yoksa otomatik olarak sistem fontuna düşer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Katmanlar: gökyüzü → ışık huzmeleri → bahçe → vinyet → arayüz -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="scene" aria-label="Büyüyen lale bahçesi"></canvas>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <main class="ui">
+
+        <!-- ═══════════════════════════════════════════════════════════
+             MESAJ ALANI — buradaki yazıları doğrudan değiştirebilirsin.
+             (Satır sonları korunur. Sayfadaki ✎ düğmesiyle de
+              tarayıcıda düzenleyebilirsin.)
+             ═══════════════════════════════════════════════════════════ -->
+        <section id="message" class="message" aria-live="polite">
+            <p class="eyebrow">Senin İçin</p>
+            <h1 id="msgTitle">Güzelim,</h1>
+            <p id="msgBody">Laleleri ne kadar çok sevdiğini biliyorum.
+Solmayan, her baktığında sana gülümsememi ve sevgimi hatırlatacak bu bahçeyi senin için büyüttüm.
+İyi ki varsın...</p>
+            <p id="msgSign">Seni Çok Seven Biri ❤️</p>
+            <button id="heartsBtn" class="soft-btn" type="button">Kalp gönder <span aria-hidden="true">💖</span></button>
+        </section>
+        <!-- ═══════════════════ MESAJ ALANI SONU ═══════════════════ -->
+
+        <div class="controls">
+            <button id="installBtn" class="icon-btn" type="button" title="Uygulamayı yükle" aria-label="Uygulamayı yükle" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            </button>
+            <button id="replayBtn" class="icon-btn" type="button" title="Bahçeyi yeniden büyüt" aria-label="Bahçeyi yeniden büyüt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button id="editBtn" class="icon-btn" type="button" title="Mesajı düzenle" aria-label="Mesajı düzenle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+        </div>
+
+        <p id="hint" class="hint">✨ Yeni bir lale dikmek için dokun</p>
+    </main>
+
+    <!-- Mesajı düzenleme penceresi -->
+    <div id="editModal" class="modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+            <div class="modal-head">
+                <h2 id="editTitle">Mesajını Yaz</h2>
+                <button id="closeEditBtn" class="icon-btn small" type="button" aria-label="Kapat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <label>Kime
+                <input id="inRecipient" type="text" maxlength="40" placeholder="Örn: Güzelim,">
+            </label>
+            <label>Mesaj
+                <textarea id="inMessage" rows="5" maxlength="400" placeholder="İçinden geçenleri yaz..."></textarea>
+            </label>
+            <label>İmza
+                <input id="inSender" type="text" maxlength="40" placeholder="Örn: Seni Çok Seven Biri ❤️">
+            </label>
+            <div class="modal-actions">
+                <button id="resetMsgBtn" class="link-btn" type="button">Varsayılana dön</button>
+                <button id="saveBtn" class="primary-btn" type="button">Kaydet ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#fff">Bu bahçe için JavaScript gerekli 🌷</p></noscript>
+    <script src="app.js" defer></script>
+</body>
+</html>

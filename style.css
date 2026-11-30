@@ -1,0 +1,253 @@
+/* ───────────────────────────────────────────
+   Senin İçin — Lale Bahçesi
+   ─────────────────────────────────────────── */
+:root {
+    --ink: #fff3f6;
+    --rose: #f7c5d3;
+    --gold: #ffe3b8;
+    --glass: rgba(255, 214, 226, .12);
+    --glass-line: rgba(255, 214, 226, .28);
+    --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #070818;
+    color: var(--ink);
+    font-family: var(--sans);
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#bg { opacity: 0; transition: opacity 2.6s ease; }
+body.on #bg { opacity: 1; }
+
+/* Gün batımı ışık huzmeleri */
+.rays {
+    position: fixed;
+    inset: -10% -10% 0;
+    clip-path: inset(0 0 14% 0);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+    background: repeating-conic-gradient(from 250deg at 50% 86%,
+        rgba(255, 200, 190, 0) 0deg,
+        rgba(255, 200, 190, .14) 2.2deg,
+        rgba(255, 200, 190, 0) 5deg,
+        rgba(255, 200, 190, 0) 11deg);
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 86%, #000 0%, rgba(0, 0, 0, .4) 45%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 86%, #000 0%, rgba(0, 0, 0, .4) 45%, transparent 78%);
+    transition: opacity 4s ease 2.5s;
+    animation: raySway 16s ease-in-out infinite alternate;
+    will-change: transform;
+}
+body.on .rays { opacity: .5; }
+@keyframes raySway {
+    from { transform: rotate(-1.4deg) scale(1); }
+    to   { transform: rotate(1.6deg) scale(1.05); }
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(5, 3, 15, .55) 100%);
+}
+
+/* ── Arayüz ── */
+.ui { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+
+/* Mesaj */
+.message {
+    position: absolute;
+    left: 50%;
+    top: calc(env(safe-area-inset-top, 0px) + clamp(22px, 7vh, 72px));
+    translate: -50% 0;
+    width: min(88vw, 560px);
+    text-align: center;
+    padding: 10px 8px;
+}
+.message::before {
+    content: '';
+    position: absolute;
+    inset: -34px -44px;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(9, 5, 28, .52) 0%, rgba(9, 5, 28, .28) 45%, transparent 72%);
+    opacity: 0;
+    transition: opacity 2.6s ease;
+}
+.message > * {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+    transition: opacity 2.2s ease, transform 2.4s cubic-bezier(.22, 1, .36, 1), filter 2.2s ease;
+    transition-delay: calc(var(--i, 0) * .6s);
+    text-shadow: 0 2px 18px rgba(10, 4, 30, .8);
+}
+.message > :nth-child(1) { --i: 0; }
+.message > :nth-child(2) { --i: 1; }
+.message > :nth-child(3) { --i: 2; }
+.message > :nth-child(4) { --i: 3; }
+.message > :nth-child(5) { --i: 4; }
+.message.show::before { opacity: 1; }
+.message.show > * { opacity: 1; filter: blur(0); transform: none; }
+
+.eyebrow {
+    margin: 0 0 6px;
+    font-size: .72rem;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: .85;
+}
+.message h1 {
+    margin: 0 0 10px;
+    font: italic 600 clamp(2rem, 6.4vw, 3.4rem)/1.1 var(--serif);
+    color: #ffe4ec;
+}
+#msgBody {
+    margin: 0;
+    font: 500 clamp(1.1rem, 3.3vw, 1.5rem)/1.55 var(--serif);
+    color: rgba(255, 243, 246, .94);
+    white-space: pre-line;
+}
+#msgSign {
+    margin: 14px 0 0;
+    font: italic 500 clamp(1.1rem, 3vw, 1.35rem)/1.3 var(--serif);
+    color: var(--gold);
+}
+
+.soft-btn, .icon-btn {
+    pointer-events: auto;
+    color: var(--rose);
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: background .3s, transform .3s, border-color .3s, color .3s;
+}
+.soft-btn {
+    margin-top: 16px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font: 500 .82rem var(--sans);
+}
+.soft-btn:hover, .icon-btn:hover { background: rgba(255, 214, 226, .22); color: #fff; transform: translateY(-1px); }
+.soft-btn:active, .icon-btn:active { transform: scale(.96); }
+
+/* Kontroller */
+.controls {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: calc(env(safe-area-inset-right, 0px) + 14px);
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+}
+body.ready .controls { opacity: .65; }
+.controls:hover { opacity: 1; }
+.icon-btn {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    padding: 0;
+}
+.icon-btn svg { width: 19px; height: 19px; }
+.icon-btn.small { width: 34px; height: 34px; }
+.icon-btn[hidden] { display: none; }
+
+/* İpucu */
+.hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    translate: -50% 0;
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: .76rem;
+    letter-spacing: .03em;
+    color: rgba(255, 220, 230, .8);
+    background: rgba(8, 4, 20, .35);
+    opacity: 0;
+    transition: opacity 1.6s ease;
+    white-space: nowrap;
+}
+body.ready .hint { opacity: 1; }
+body.ready .hint.gone { opacity: 0; }
+
+/* Düzenleme penceresi */
+.modal {
+    position: fixed; inset: 0; z-index: 20;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: rgba(5, 2, 14, .66);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .4s ease;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-card {
+    width: min(100%, 440px);
+    padding: 22px 22px 18px;
+    border-radius: 24px;
+    background: rgba(34, 18, 48, .85);
+    border: 1px solid var(--glass-line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    transform: translateY(18px) scale(.97);
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+    -webkit-user-select: text; user-select: text;
+}
+.modal.open .modal-card { transform: none; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.modal-head h2 { margin: 0; font: italic 600 1.7rem var(--serif); color: #ffd9e4; }
+.modal label { display: block; margin-top: 12px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(247, 197, 211, .8); }
+.modal input, .modal textarea {
+    display: block; width: 100%; margin-top: 6px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 214, 226, .25);
+    background: rgba(0, 0, 0, .3);
+    color: var(--ink);
+    font: 400 .95rem var(--sans);
+    resize: none;
+}
+.modal input:focus, .modal textarea:focus { outline: none; border-color: #f48fb1; }
+.modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.link-btn { background: none; border: 0; color: rgba(247, 197, 211, .7); font: .78rem var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.primary-btn {
+    padding: 11px 24px; border: 0; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(90deg, #ec6b94, #f48fb1);
+    color: #fff; font: 500 .9rem var(--sans);
+    box-shadow: 0 8px 22px rgba(236, 107, 148, .3);
+}
+.primary-btn:active { transform: scale(.97); }
+
+/* Yatay telefon: mesaj sola */
+@media (max-height: 520px) and (orientation: landscape) {
+    .message {
+        left: max(4vw, env(safe-area-inset-left, 0px));
+        top: 50%;
+        translate: 0 -50%;
+        width: min(36vw, 380px);
+        text-align: left;
+    }
+    .message h1 { font-size: 1.9rem; }
+    #msgBody { font-size: 1.02rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rays { animation: none; }
+}
