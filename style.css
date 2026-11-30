@@ -187,54 +187,6 @@ body.ready .controls { opacity: .65; }
 body.ready .hint { opacity: 1; }
 body.ready .hint.gone { opacity: 0; }
 
-/* Düzenleme penceresi */
-.modal {
-    position: fixed; inset: 0; z-index: 20;
-    display: grid; place-items: center;
-    padding: 16px;
-    background: rgba(5, 2, 14, .66);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    opacity: 0; pointer-events: none;
-    transition: opacity .4s ease;
-}
-.modal.open { opacity: 1; pointer-events: auto; }
-.modal-card {
-    width: min(100%, 440px);
-    padding: 22px 22px 18px;
-    border-radius: 24px;
-    background: rgba(34, 18, 48, .85);
-    border: 1px solid var(--glass-line);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
-    transform: translateY(18px) scale(.97);
-    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
-    -webkit-user-select: text; user-select: text;
-}
-.modal.open .modal-card { transform: none; }
-.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.modal-head h2 { margin: 0; font: italic 600 1.7rem var(--serif); color: #ffd9e4; }
-.modal label { display: block; margin-top: 12px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(247, 197, 211, .8); }
-.modal input, .modal textarea {
-    display: block; width: 100%; margin-top: 6px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 214, 226, .25);
-    background: rgba(0, 0, 0, .3);
-    color: var(--ink);
-    font: 400 .95rem var(--sans);
-    resize: none;
-}
-.modal input:focus, .modal textarea:focus { outline: none; border-color: #f48fb1; }
-.modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
-.link-btn { background: none; border: 0; color: rgba(247, 197, 211, .7); font: .78rem var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.primary-btn {
-    padding: 11px 24px; border: 0; border-radius: 12px; cursor: pointer;
-    background: linear-gradient(90deg, #ec6b94, #f48fb1);
-    color: #fff; font: 500 .9rem var(--sans);
-    box-shadow: 0 8px 22px rgba(236, 107, 148, .3);
-}
-.primary-btn:active { transform: scale(.97); }
-
 /* Yatay telefon: mesaj sola */
 @media (max-height: 520px) and (orientation: landscape) {
     .message {

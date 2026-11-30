@@ -770,14 +770,6 @@ function frame(now) {
 
 /* ════════════ ARAYÜZ ════════════ */
 const msgEl = $('message'), tEl = $('msgTitle'), bEl = $('msgBody'), sEl = $('msgSign'), hintEl = $('hint');
-const DEFAULT_MSG = { title: tEl.textContent.trim(), body: bEl.textContent.trim(), sign: sEl.textContent.trim() };
-const STORE_KEY = 'laleBahcesiMesaj';
-
-function applyMsg(m) { tEl.textContent = m.title; bEl.textContent = m.body; sEl.textContent = m.sign; }
-try {
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (saved) applyMsg({ ...DEFAULT_MSG, ...saved });
-} catch (e) { /* kayıt yoksa HTML'deki metin kullanılır */ }
 
 function revealUI() {
     msgEl.classList.add('show');
@@ -815,35 +807,6 @@ function replay() {
     buildGarden(false);
 }
 $('replayBtn').addEventListener('click', replay);
-
-/* Mesajı düzenle */
-const editModal = $('editModal');
-const inR = $('inRecipient'), inM = $('inMessage'), inS = $('inSender');
-function openEdit() {
-    inR.value = tEl.textContent.trim(); inM.value = bEl.textContent.trim(); inS.value = sEl.textContent.trim();
-    editModal.classList.add('open'); editModal.setAttribute('aria-hidden', 'false');
-}
-function closeEdit() { editModal.classList.remove('open'); editModal.setAttribute('aria-hidden', 'true'); }
-$('editBtn').addEventListener('click', openEdit);
-$('closeEditBtn').addEventListener('click', closeEdit);
-editModal.addEventListener('pointerdown', e => { if (e.target === editModal) closeEdit(); });
-$('saveBtn').addEventListener('click', () => {
-    const m = {
-        title: inR.value.trim() || DEFAULT_MSG.title,
-        body: inM.value.trim() || DEFAULT_MSG.body,
-        sign: inS.value.trim() || DEFAULT_MSG.sign
-    };
-    applyMsg(m);
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) {}
-    closeEdit();
-    msgEl.classList.add('show');
-});
-$('resetMsgBtn').addEventListener('click', () => {
-    applyMsg(DEFAULT_MSG);
-    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
-    inR.value = DEFAULT_MSG.title; inM.value = DEFAULT_MSG.body; inS.value = DEFAULT_MSG.sign;
-});
-addEventListener('keydown', e => { if (e.key === 'Escape') closeEdit(); });
 
 /* Yeniden boyutlandırma: küçük oynamalarda bahçeyi bozma */
 let rt;
