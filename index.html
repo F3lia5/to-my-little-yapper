@@ -22,8 +22,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="masa.css">
 </head>
 <body>
+<div id="world">
+<div id="garden" class="page">
 
     <!-- Katmanlar: gökyüzü → ışık huzmeleri → bahçe → vinyet → arayüz -->
     <canvas id="bg" aria-hidden="true"></canvas>
@@ -61,7 +64,28 @@ Iyi ki varsin</p>
     </main>
 
 
+    <button id="goRight" class="arrow arrow-right" type="button" aria-label="Sağa geç">❯</button>
+</div>
+
+    <section id="room" class="page" aria-label="Masa" inert>
+        <button id="goLeft" class="arrow arrow-left" type="button" aria-label="Bahçeye dön">❮</button>
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="table">
+            <div class="items">
+                <a class="item" href="zombi.html" aria-label="Zombi oyunu">
+                    <svg viewBox="0 0 120 100" aria-hidden="true">
+                        <path fill="#f08aa8" stroke="#8c2f57" stroke-width="4" stroke-linejoin="round" d="M58 14C50 4 33 7 29 18C16 17 8 30 14 41C4 49 8 66 21 68C22 81 38 87 48 79C52 84 57 83 58 78ZM62 14C70 4 87 7 91 18C104 17 112 30 106 41C116 49 112 66 99 68C98 81 82 87 72 79C68 84 63 83 62 78Z"/>
+                        <path fill="none" stroke="#8c2f57" stroke-width="3.5" stroke-linecap="round" d="M30 19c8 0 13 6 11 13M15 42c9-5 19-1 19 9M22 67c2-9 12-12 19-7M58 40c-9-1-12 9-5 14M90 19c-8 0-13 6-11 13M105 42c-9-5-19-1-19 9M98 67c-2-9-12-12-19-7M62 56c9-1 12 9 5 14"/>
+                    </svg>
+                </a>
+                <!-- yeni eşyalar buraya: <a class="item" href="...">...</a> -->
+            </div>
+        </div>
+    </section>
+</div>
+
     <noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#fff">Bu bahçe için JavaScript gerekli 🌷</p></noscript>
     <script src="app.js" defer></script>
+    <script src="masa.js" defer></script>
 </body>
 </html>

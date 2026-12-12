@@ -1,7 +1,7 @@
 /* Service Worker — çevrimdışı çalışma.
    Uygulama dosyalarını önbelleğe alır; açılışta önbellekten sunar,
    arka planda günceller. Dosyaları değiştirdiğinde VERSION'u artır. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_CACHE = 'lale-bahcesi-' + VERSION;
 const FONT_CACHE = 'lale-bahcesi-fonts';
 const ASSETS = [
@@ -9,6 +9,9 @@ const ASSETS = [
     './index.html',
     './style.css',
     './app.js',
+    './masa.css',
+    './masa.js',
+    './zombi.html',
     './manifest.webmanifest',
     './icons/icon-192.png',
     './icons/icon-512.png',
